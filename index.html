@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080c17"><meta name="description" content="Your personal study and life planner">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<title>STUDY OS</title>
+<style>
+:root{color-scheme:dark;--bg:#080c17;--panel:rgba(24,36,58,.78);--line:rgba(164,185,255,.18);--muted:#9baac4;--text:#f3f5fc;--accent:#a5b4fc;--mint:#8de1bf}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#26375d 0,transparent 38%),radial-gradient(ellipse at 90% 20%,#30264e 0,transparent 35%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:22px 18px 16px;max-width:850px;margin:auto}.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#8295ff,#7461c9);display:grid;place-items:center;font-size:22px;box-shadow:0 8px 30px #6876e755}.muted{color:var(--muted)}h1{font-size:20px;letter-spacing:1.5px;margin:0}h2{font-size:22px;margin:22px 0 5px}p{margin:5px 0}.hero{margin-top:20px;padding:22px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(130deg,rgba(46,64,105,.72),rgba(26,30,54,.62));backdrop-filter:blur(18px);box-shadow:0 18px 55px #0005}.hero h2{font-size:29px;margin:5px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:14px;backdrop-filter:blur(15px)}.stat strong{display:block;font-size:22px}.stat span{font-size:11px;color:var(--muted)}main{max-width:850px;margin:auto;padding:0 16px 100px}.nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow:auto;padding:10px 0;background:#080c17dc;backdrop-filter:blur(16px)}button,input,select,textarea{font:inherit}button{border:1px solid var(--line);background:#273653;color:var(--text);border-radius:12px;padding:11px 13px;cursor:pointer}button:active{transform:scale(.98)}.nav button{white-space:nowrap;background:#151f32;color:var(--muted);font-size:13px}.nav button.active{background:#35436b;color:white}.primary{background:linear-gradient(135deg,#6679ed,#8066c9);border:0}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{margin:10px 0}.card h3{font-size:15px;margin:0 0 9px}.small{font-size:12px;color:var(--muted)}.bar{height:7px;background:#34435f;border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#8c9fff,#82dfc0);border-radius:9px}.subject{margin:14px 0}.subject input[type=range]{width:100%;accent-color:#9eafff}.field{width:100%;padding:12px;border-radius:11px;border:1px solid var(--line);background:#0e1728;color:white;margin:5px 0 10px}.task{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}.task input{accent-color:#9eafff;width:18px;height:18px}.task .grow{flex:1}.pill{font-size:11px;border-radius:20px;padding:4px 8px;background:#33405d;color:#cbd5ff}.actions{display:flex;gap:8px;flex-wrap:wrap}.timer{font-size:56px;font-weight:650;letter-spacing:2px;text-align:center;margin:15px}.hidden{display:none!important}.habit{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line)}footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
+@media(min-width:650px){header{padding-top:30px}.hero{padding:28px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">✦</div><div><h1>STUDY OS</h1><div class="small">YOUR PERSONAL COMMAND CENTER</div></div></div>
+ <section class="hero"><div class="small">WELCOME BACK</div><h2>Build your future.</h2><p class="muted">Plan smart. Focus deeply. Progress daily.</p>
+ <div class="stats"><div class="stat"><strong id="overall">30%</strong><span>SYLLABUS</span></div><div class="stat"><strong id="taskCount">0/0</strong><span>TASKS DONE</span></div><div class="stat"><strong id="days">—</strong><span>BOARD DAYS</span></div></div></section>
+</header>
+<main>
+ <nav class="nav" id="nav">
+  <button class="active" data-tab="home">Overview</button><button data-tab="planner">Planner</button><button data-tab="subjects">Academics</button><button data-tab="focus">Focus</button><button data-tab="life">Lifestyle</button>
+ </nav>
+ <section id="home" class="panel">
+  <h2>Dashboard</h2><p class="muted">Your day at a glance.</p>
+  <div class="grid">
+   <div class="card"><div class="small">DAILY STUDY TARGET</div><h2><span id="goalLabel">4</span> hours</h2><input id="goal" type="range" min="1" max="12" value="4" style="width:100%;accent-color:#a5b4fc"></div>
+   <div class="card"><div class="small">BOARD TARGET</div><h2>90+</h2><p class="muted">Keep showing up consistently.</p></div>
+  </div>
+  <div class="card"><h3>Today's tasks</h3><div id="homeTasks"></div><button class="primary" onclick="showTab('planner')">Open planner</button></div>
+  <div class="card"><h3>Subject progress</h3><div id="homeSubjects"></div></div>
+ </section>
+ <section id="planner" class="panel hidden">
+  <h2>Planner</h2><p class="muted">Add tasks and check them off as you go.</p>
+  <div class="card"><input class="field" id="taskTitle" placeholder="What needs to be done?"><select class="field" id="taskSubject"><option>Accountancy</option><option>Business Studies</option><option>Economics</option><option>Applied Mathematics</option><option>English</option><option>Entrepreneurship</option><option>Personal</option></select><select class="field" id="priority"><option>Medium priority</option><option>High priority</option><option>Low priority</option></select><button class="primary" id="addTask">＋ Add task</button></div>
+  <div class="card"><h3>Task list</h3><div id="tasks"></div></div>
+  <div class="card"><h3>Suggested daily routine</h3><div id="routine"></div></div>
+ </section>
+ <section id="subjects" class="panel hidden">
+  <h2>Academic center</h2><p class="muted">Adjust progress as you complete your syllabus.</p><div id="subjectsList"></div>
+  <div class="card"><h3>Exam countdown</h3><label class="small">Expected first exam date (verify official date sheet)</label><input class="field" type="date" id="examDate" value="2027-02-19"><div class="small" id="examInfo"></div></div>
+ </section>
+ <section id="focus" class="panel hidden">
+  <h2>Focus room</h2><p class="muted">One session. One subject. No distractions.</p>
+  <div class="card"><select class="field" id="focusSubject"><option>Accountancy</option><option>Business Studies</option><option>Economics</option><option>Applied Mathematics</option><option>English</option><option>Entrepreneurship</option></select>
+   <select class="field" id="duration"><option value="25">25 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select>
+   <div class="timer" id="timer">25:00</div><div class="actions"><button class="primary" id="start">Start</button><button id="pause">Pause</button><button id="reset">Reset</button></div><p class="small" id="sessions">Completed sessions: 0</p>
+  </div>
+ </section>
+ <section id="life" class="panel hidden">
+  <h2>Lifestyle</h2><p class="muted">Balance academics, fitness and personal development.</p>
+  <div class="card"><h3>Daily habits</h3><div id="habits"></div></div>
+  <div class="card"><h3>Water log</h3><div class="row"><strong id="waterCount">0 glasses</strong><div class="actions"><button id="waterMinus">−</button><button class="primary" id="waterPlus">＋ Add</button></div></div></div>
+  <div class="card"><h3>Personal notes</h3><textarea class="field" id="note" rows="3" placeholder="What went well today? What needs work?"></textarea><button class="primary" id="saveNote">Save note</button><div id="notes"></div></div>
+ </section>
+ <footer>STUDY OS · Your progress is saved on this device when browser storage is available.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const defaults={
+ tasks:[{id:1,title:"Complete Accountancy lecture",subject:"Accountancy",priority:"High",done:false},{id:2,title:"Practice journal entries",subject:"Accountancy",priority:"High",done:false},{id:3,title:"Revise Economics concepts",subject:"Economics",priority:"Medium",done:false},{id:4,title:"BST answer writing",subject:"Business Studies",priority:"Medium",done:false}],
+ subjects:[["Accountancy",25,12],["Business Studies",40,12],["Economics",40,12],["Applied Mathematics",25,13],["English",50,10],["Entrepreneurship",0,8]],
+ habits:["Study session","Revision","Workout / movement","Skill development","Plan tomorrow"],
+ routine:[["School","6:30 AM – 12:30 PM"],["Lunch & rest","12:30 PM – 3:00 PM"],["Gym & travel","3:00 PM – 6:00 PM"],["Study block 1","6:30 PM – 8:30 PM"],["Dinner & break","8:30 PM – 9:30 PM"],["Study block 2","9:30 PM – 11:30 PM"],["Skill / personal time","11:30 PM onwards"]]
+};
+let data;try{data=JSON.parse(localStorage.getItem("studyOS"))||structuredClone(defaults)}catch(e){data=JSON.parse(JSON.stringify(defaults))}
+data.tasks??=defaults.tasks;data.subjects??=defaults.subjects;data.habitsDone??=[];data.notes??=[];data.water??=0;data.goal??=4;data.sessions??=0;
+function save(){localStorage.setItem("studyOS",JSON.stringify(data));render()}
+function showTab(tab){document.querySelectorAll(".panel").forEach(x=>x.classList.add("hidden"));$(tab).classList.remove("hidden");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab))}
+window.showTab=showTab;
+$("nav").addEventListener("click",e=>{let b=e.target.closest("button[data-tab]");if(b)showTab(b.dataset.tab)});
+function subjectPct(s){return s[1]}
+function render(){
+ let done=data.tasks.filter(t=>t.done).length,avg=Math.round(data.subjects.reduce((a,s)=>a+s[1],0)/data.subjects.length);
+ $("overall").textContent=avg+"%";$("taskCount").textContent=done+"/"+data.tasks.length;$("goal").value=data.goal;$("goalLabel").textContent=data.goal;
+ $("homeTasks").innerHTML=data.tasks.slice(0,5).map(t=>`<div class="task"><input type="checkbox" ${t.done?"checked":""} onchange="toggleTask(${t.id})"><div class="grow">${esc(t.title)}<div class="small">${esc(t.subject)} · ${esc(t.priority)}</div></div></div>`).join("")||'<p class="muted">No tasks yet.</p>';
+ $("tasks").innerHTML=data.tasks.map(t=>`<div class="task"><input type="checkbox" ${t.done?"checked":""} onchange="toggleTask(${t.id})"><div class="grow">${esc(t.title)}<div class="small">${esc(t.subject)} · ${esc(t.priority)}</div></div><button onclick="deleteTask(${t.id})">Delete</button></div>`).join("")||'<p class="muted">Add your first task above.</p>';
+ const subjHtml=data.subjects.map((s,i)=>`<div class="subject"><div class="row"><strong>${esc(s[0])}</strong><span class="small">${s[1]}%</span></div><div class="bar"><i style="width:${s[1]}%"></i></div></div>`).join("");
+ $("homeSubjects").innerHTML=subjHtml;
+ $("subjectsList").innerHTML=data.subjects.map((s,i)=>`<div class="card subject"><div class="row"><h3>${esc(s[0])}</h3><span class="pill">${s[1]}%</span></div><div class="bar"><i style="width:${s[1]}%"></i></div><input aria-label="${esc(s[0])} progress" type="range" min="0" max="100" step="5" value="${s[1]}" oninput="updateSubject(${i},this.value)"><div class="small">${Math.round(s[2]*s[1]/100)} of ${s[2]} chapter-equivalents (estimated)</div></div>`).join("");
+ $("routine").innerHTML=defaults.routine.map(r=>`<div class="task"><div class="grow">${esc(r[0])}<div class="small">${esc(r[1])}</div></div></div>`).join("");
+ $("habits").innerHTML=data.habits.map((h,i)=>`<div class="habit"><span>${esc(h)}</span><input type="checkbox" ${data.habitsDone.includes(i)?"checked":""} onchange="habit(${i},this.checked)"></div>`).join("");
+ $("waterCount").textContent=data.water+" glasses";$("notes").innerHTML=data.notes.map(n=>`<p class="small">${esc(n)}</p>`).join("");
+ updateExam();
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+window.toggleTask=id=>{let t=data.tasks.find(t=>t.id===id);if(t)t.done=!t.done;save()};
+window.deleteTask=id=>{data.tasks=data.tasks.filter(t=>t.id!==id);save()};
+window.updateSubject=(i,v)=>{data.subjects[i][1]=+v;save()};
+window.habit=(i,on)=>{data.habitsDone=data.habitsDone.filter(x=>x!==i);if(on)data.habitsDone.push(i);save()};
+$("addTask").onclick=()=>{let title=$("taskTitle").value.trim();if(!title)return;data.tasks.unshift({id:Date.now(),title,subject:$("taskSubject").value,priority:$("priority").value.replace(" priority",""),done:false});$("taskTitle").value="";save()};
+$("goal").oninput=e=>{data.goal=+e.target.value;$("goalLabel").textContent=data.goal;localStorage.setItem("studyOS",JSON.stringify(data))};
+$("examDate").onchange=updateExam;
+function updateExam(){let d=new Date($("examDate").value+"T00:00:00"),days=Math.ceil((d-new Date(new Date().toDateString()))/86400000);$("days").textContent=Number.isFinite(days)?Math.max(0,days):"—";$("examInfo").textContent=days>=0?days+" days until your selected date.":"Selected date has passed."}
+$("waterPlus").onclick=()=>{data.water++;save()};$("waterMinus").onclick=()=>{data.water=Math.max(0,data.water-1);save()};
+$("saveNote").onclick=()=>{let n=$("note").value.trim();if(n){data.notes.unshift(n);$("note").value="";save()}};
+let timer=null,seconds=1500;
+function paintTimer(){$("timer").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0")}
+$("duration").onchange=()=>{clearInterval(timer);timer=null;seconds=+$("duration").value*60;paintTimer()};
+$("start").onclick=()=>{if(timer)return;timer=setInterval(()=>{seconds--;paintTimer();if(seconds<=0){clearInterval(timer);timer=null;data.sessions++;save();$("sessions").textContent="Completed sessions: "+data.sessions;if("Notification"in window&&Notification.permission==="granted")new Notification("Focus session complete",{body:"Great work. Take a short break."});}},1000)};
+$("pause").onclick=()=>{clearInterval(timer);timer=null};
+$("reset").onclick=()=>{clearInterval(timer);timer=null;seconds=+$("duration").value*60;paintTimer()};
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+if("Notification"in window&&Notification.permission==="default"){} 
+$("sessions").textContent="Completed sessions: "+data.sessions;
+render();paintTimer();
+</script>
+</body></html>
